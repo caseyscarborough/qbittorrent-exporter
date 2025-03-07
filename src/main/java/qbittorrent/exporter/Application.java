@@ -26,6 +26,7 @@ public class Application {
     private static final String METRICS_HOST = "0.0.0.0";
     private static final String METRICS_PATH = "/metrics";
     private static final int METRICS_PORT = 17871;
+    private static final boolean SHOW_ENV_LOGS = System.getenv().containsKey("SHOW_ENV_VALUES");
 
     public static void main(String[] args) {
         final String username = getEnvironment(USERNAME_ENVIRONMENT, USERNAME_DEFAULT);
@@ -55,10 +56,14 @@ public class Application {
     private static String getEnvironment(final String key, final String fallback) {
         final String value = System.getenv(key);
         if (value != null && !value.isBlank()) {
-            LOGGER.debug("Environment variable {} found with value '{}'.", key, value);
+            if (SHOW_ENV_LOGS) {
+                LOGGER.debug("Environment variable {} found with value '{}'.", key, value);
+            }
             return value;
         }
-        LOGGER.debug("Environment variable {} was not found. Using default value '{}'.", key, fallback);
+        if (SHOW_ENV_LOGS) {
+            LOGGER.debug("Environment variable {} was not found. Using default value '{}'.", key, fallback);
+        }
         return fallback;
     }
 }
