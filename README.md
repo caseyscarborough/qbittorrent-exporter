@@ -29,7 +29,7 @@ docker run \
 ## Parameters
 
 |         Parameter         |                               Function                               |      Default Value      |
-|:-------------------------:|:--------------------------------------------------------------------:|:-----------------------:|
+| :-----------------------: | :------------------------------------------------------------------: | :---------------------: |
 |        `-p 17871`         |                         The webservice port.                         |           N/A           |
 | `-e QBITTORRENT_USERNAME` |                      The qBittorrent username.                       |         `admin`         |
 | `-e QBITTORRENT_PASSWORD` |                      The qBittorrent password.                       |      `adminadmin`       |
@@ -37,6 +37,7 @@ docker run \
 |   `-e QBITTORRENT_HOST`   |   The qBittorrent host. Ignored when using `QBITTORRENT_BASE_URL`.   |       `localhost`       |
 |   `-e QBITTORRENT_PORT`   |   The qBittorrent port. Ignored when using `QBITTORRENT_BASE_URL`.   |         `8080`          |
 | `-e QBITTORRENT_PROTOCOL` | The qBittorrent protocol. Ignored when using `QBITTORRENT_BASE_URL`. |         `http`          |
+|   `-e SHOW_ENV_VALUES`    | Useful to print debug information about the other environment values |         `false`         |
 
 ## Setup
 
@@ -44,12 +45,10 @@ Add the target to your `scrape_configs` in your `prometheus.yml` configuration f
 
 ```yml
 scrape_configs:
-
-  - job_name: 'qbittorrent'
+  - job_name: "qbittorrent"
     static_configs:
-
       # Update your IP address and port here
-      - targets: [ '192.168.1.100:17871' ]
+      - targets: ["192.168.1.100:17871"]
 ```
 
 ## Building Locally
